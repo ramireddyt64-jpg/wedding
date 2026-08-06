@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About FrameCraft — Premium Photography Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400&display=swap"
+    rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ═══════════════════════════════════════════════ TOKENS ═══════════════════════════════════════════════ */
+    :root {
+      --bg: #080808;
+      --bg2: #0e0e0e;
+      --bg3: #141414;
+      --bg4: #1a1a1a;
+      --surface: #1e1e1e;
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(200, 169, 110, 0.2);
+      --gold: #C8A96E;
+      --gold2: #E2C99A;
+      --gold3: #9A7840;
+      --gold-glow: rgba(200, 169, 110, 0.15);
+      --white: #FFFFFF;
+      --white80: rgba(255, 255, 255, 0.80);
+      --white50: rgba(255, 255, 255, 0.50);
+      --white20: rgba(255, 255, 255, 0.20);
+      --white08: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --text2: rgba(255, 255, 255, 0.8);
+      --text3: rgba(255, 255, 255, 0.5);
+      --display: 'Playfair Display', Georgia, serif;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'Space Mono', monospace;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 24px;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body.light-theme {
+      --bg: #F5F0E8;
+      --bg2: #EDE8DC;
+      --bg3: #E5DFD0;
+      --bg4: #DDD7C8;
+      --surface: #FFFFFF;
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(184, 134, 11, 0.25);
+      --gold: #B8860B;
+      --gold2: #D4A017;
+      --gold3: #8B6914;
+      --gold-glow: rgba(184, 134, 11, 0.10);
+      --text: #1C1810;
+      --text2: #2D2416;
+      --text3: #6B5E42;
+      --white50: rgba(0, 0, 0, 0.50);
+      --white20: rgba(0, 0, 0, 0.25);
+      --white08: rgba(0, 0, 0, 0.06);
+    }
+
+    /* ═══════════════════════════════════════════════ RESET ═══════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: var(--body);
+      cursor: pointer;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold3);
+      border-radius: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════ NOISE OVERLAY ═══════════════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ═══════════════════════════════════════════════ TYPOGRAPHY ═══════════════════════════════════════════════ */
+    .t-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .t-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .t-hero {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .t-hero em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .t-section {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--text);
+
+    }
+
+    .t-section em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .t-card {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .t-body {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text3);
+    }
+
+    .t-body-sm {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text3);
+    }
+
+    /* ═══════════════════════════════════════════════ BUTTONS ═══════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #080808;
+      padding: 0.95rem 2.2rem;
+      border-radius: 3px;
+      box-shadow: 0 4px 20px rgba(200, 169, 110, 0.25);
+    }
+
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200, 169, 110, 0.4);
+    }
+
+    .btn-gold:hover::after {
+      transform: translateX(0);
+    }
+
+    .btn-gold span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-pad {
+      padding: 3rem 0;
+    }
+
+
+
+    /* ═══════════════════════════════════════════════ NAV ═══════════════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 3rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #080808;
+      transition: all 0.4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    #nav.scrolled {
+      background: #080808;
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-center a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text3);
+      padding: 0.5rem 1.2rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-center a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 1.2rem;
+      right: 1.2rem;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .nav-center a:hover,
+    .nav-center a.active {
+      color: var(--gold);
+    }
+
+    .nav-center a:hover::after,
+    .nav-center a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-book {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #080808;
+      transition: all 0.3s;
+      box-shadow: 0 2px 12px rgba(200, 169, 110, 0.25);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-book:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(200, 169, 110, 0.4);
+    }
+
+    .ham {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .ham span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--text);
+      transition: 0.3s;
+    }
+
+    /* Light theme nav */
+    body.light-theme #nav {
+      background: #F5F0E8;
+    }
+
+    body.light-theme #nav.scrolled {
+      background: #F5F0E8;
+    }
+
+    body.light-theme .nav-center a {
+      color: #6B5E42;
+    }
+
+    body.light-theme .nav-center a:hover,
+    body.light-theme .nav-center a.active {
+      color: var(--gold);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+    }
+
+    #mobile-menu.active {
+      display: flex;
+    }
+
+    .mm-link {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    .mm-link:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 1024px) {
+      .nav-center {
+        display: none;
+      }
+
+      .ham {
+        display: flex;
+      }
+    }
+
+
+
+    /* ═══════════════════════════════════════════════ SECTION 1: HERO ═══════════════════════════════════════════════ */
+    .hero-about {
+      padding-top: 140px;
+      padding-bottom: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-about-content h1 {
+      margin: 20px 0 30px 0;
+    }
+
+    .hero-about-content .t-body {
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+
+    .hero-about-img {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      height: 500px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+    }
+
+    .hero-about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    /* Golden floating particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatParticle 8s ease-in-out infinite;
+    }
+
+    @keyframes floatParticle {
+
+      0%,
+      100% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 0.8;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 2: OUR STORY ═══════════════════════════════════════════════ */
+    .story-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .story-timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .story-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -48px;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-year {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .timeline-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text3);
+    }
+
+    .story-gallery {
+
+      display: grid;
+
+      grid-template-columns: 2fr 1fr;
+
+      grid-template-rows: 220px 180px 180px;
+
+      gap: 15px;
+
+      height: 600px;
+
+    }
+
+    .gallery-item {
+
+      overflow: hidden;
+
+      border-radius: 20px;
+
+      border: 1px solid rgba(255, 255, 255, .08);
+
+    }
+
+    .gallery-item img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      transition: .6s;
+
+    }
+
+    .gallery-item:hover img {
+
+      transform: scale(1.08);
+
+    }
+
+    .big {
+
+      grid-row: 1 / 4;
+
+    }
+
+    .story-img:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item {
+
+      transition: .5s;
+
+    }
+
+    .gallery-item:hover {
+
+      transform: translateY(-8px);
+
+      box-shadow: 0 20px 60px rgba(201, 169, 110, .25);
+
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 3: FOUNDER ═══════════════════════════════════════════════ */
+    .founder-section {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .founder-img {
+      width: 300px;
+      height: 300px;
+      margin: 0 auto 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(200, 169, 110, 0.2);
+    }
+
+    .founder-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .founder-name {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .founder-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 40px;
+    }
+
+    .founder-signature {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin: 30px 0;
+      letter-spacing: 0.1em;
+      font-style: italic;
+    }
+
+    .founder-quote {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--text);
+      max-width: 600px;
+      margin: 40px auto;
+      line-height: 1.4;
+    }
+
+    .founder-quote em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 4: NUMBERS ═══════════════════════════════════════════════ */
+    .numbers-section {
+      padding: 60px 0;
+      /* 80px -> 60px */
+      position: relative;
+      overflow: hidden;
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      /* Always 4 columns */
+      gap: 24px;
+      /* 40px -> 24px */
+      max-width: 1200px;
+      /* 900px -> 1200px */
+      margin: 0 auto;
+    }
+
+    .number-item {
+      text-align: center;
+      padding: 28px 20px;
+      /* 40px -> 28px 20px */
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(135deg,
+          rgba(30, 30, 30, 0.55),
+          rgba(30, 30, 30, 0.25));
+      backdrop-filter: blur(12px);
+      transition: .35s ease;
+    }
+
+    .number-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 40px rgba(200, 169, 110, .15);
+    }
+
+    .number-value {
+      font-family: var(--display);
+      font-size: 3rem;
+      /* 3.5rem -> 3rem */
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .number-label {
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    @media (max-width:992px) {
+      .numbers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width:576px) {
+      .numbers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .number-item {
+        padding: 24px 16px;
+      }
+
+      .number-value {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 5: PHILOSOPHY ═══════════════════════════════════════════════ */
+
+
+    .philosophy-section {
+      padding: 100px 0;
+    }
+
+    .philosophy-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    /* CARD */
+
+    .philosophy-card {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+      border-radius: 24px;
+      cursor: pointer;
+
+      border: 1px solid rgba(200, 169, 110, .18);
+
+      transition: all .5s var(--ease);
+
+      background: #111;
+    }
+
+    /* IMAGE */
+
+    .philosophy-card img {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+      object-position: center;
+
+      transition: transform .8s ease;
+    }
+
+    /* DARK OVERLAY */
+
+    .philosophy-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        linear-gradient(to top,
+          rgba(0, 0, 0, .92) 5%,
+          rgba(0, 0, 0, .55) 40%,
+          rgba(0, 0, 0, .15) 75%,
+          transparent 100%);
+
+      z-index: 1;
+    }
+
+    /* GOLD GLOW */
+
+    .philosophy-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        linear-gradient(135deg,
+          rgba(200, 169, 110, .15),
+          transparent 60%);
+
+      opacity: 0;
+
+      transition: .5s;
+
+      z-index: 2;
+    }
+
+    /* HOVER */
+
+    .philosophy-card:hover {
+
+      transform: translateY(-10px);
+
+      border-color: var(--gold);
+
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, .45),
+        0 0 35px rgba(200, 169, 110, .18);
+    }
+
+    .philosophy-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .philosophy-card:hover::after {
+      opacity: 1;
+    }
+
+    /* CONTENT */
+
+    .philosophy-content {
+
+      position: absolute;
+
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+
+      z-index: 5;
+    }
+
+    /* SMALL NUMBER */
+
+    .philosophy-number {
+
+      font-family: var(--mono);
+
+      color: var(--gold);
+
+      letter-spacing: .25em;
+
+      font-size: .72rem;
+
+      margin-bottom: 12px;
+    }
+
+    /* TITLE */
+
+    .philosophy-title-card {
+
+      font-family: var(--display);
+
+      font-size: 2rem;
+
+      font-weight: 400;
+
+      color: #fff;
+
+      margin-bottom: 12px;
+
+      line-height: 1.2;
+    }
+
+    /* DESCRIPTION */
+
+    .philosophy-text {
+
+      font-size: .95rem;
+
+      line-height: 1.8;
+
+      color: rgba(255, 255, 255, .82);
+    }
+
+    /* HOVER TEXT */
+
+    .philosophy-card:hover .philosophy-title-card {
+
+      color: var(--gold);
+
+      transition: .4s;
+    }
+
+    .philosophy-card:hover .philosophy-text {
+
+      color: #fff;
+
+      transition: .4s;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px) {
+
+      .philosophy-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+      }
+
+    }
+
+    @media(max-width:768px) {
+
+      .philosophy-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .philosophy-card {
+
+        height: 420px;
+
+      }
+
+      .philosophy-title-card {
+
+        font-size: 1.7rem;
+
+      }
+
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 6: BEHIND THE SCENES ═══════════════════════════════════════════════ */
+    .bts-section {
+      padding: 80px 0;
+    }
+
+    .bts-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .bts-collage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      perspective: 1200px;
+    }
+
+    .bts-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      cursor: pointer;
+      transition: all 0.4s var(--ease);
+      will-change: transform;
+    }
+
+    .bts-item:nth-child(3n) {
+      transform: rotateZ(2deg);
+    }
+
+    .bts-item:nth-child(3n+1) {
+      transform: rotateZ(-2deg);
+    }
+
+    .bts-item:hover {
+      transform: scale(1.05) rotateZ(0deg);
+      border-color: var(--gold);
+      box-shadow: 0 20px 40px rgba(200, 169, 110, 0.15);
+    }
+
+    .bts-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .bts-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .bts-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      background: linear-gradient(180deg, transparent, rgba(8, 8, 8, 0.8));
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+    }
+
+    .bts-item:hover .bts-label {
+      opacity: 1;
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 7: CREATIVE PROCESS ═══════════════════════════════════════════════ */
+    .process-section {
+      padding: 80px 0;
+    }
+
+    .process-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .process-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      transform: translateX(-50%);
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+      align-items: center;
+    }
+
+    .process-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .process-item:nth-child(even)>* {
+      direction: ltr;
+    }
+
+    .process-number {
+      font-family: var(--display);
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--gold);
+      opacity: 0.3;
+      margin-bottom: 12px;
+    }
+
+    .process-content h3 {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .process-content p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text3);
+      margin-bottom: 20px;
+    }
+
+    .process-dot {
+      position: absolute;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      transition: all 0.3s var(--ease);
+    }
+
+    .process-item:nth-child(1) .process-dot {
+      top: 30px;
+    }
+
+    .process-item:nth-child(2) .process-dot {
+      top: calc(30px + 60px);
+    }
+
+    .process-item:nth-child(3) .process-dot {
+      top: calc(30px + 120px);
+    }
+
+    .process-item:nth-child(4) .process-dot {
+      top: calc(30px + 180px);
+    }
+
+    .process-item:nth-child(5) .process-dot {
+      top: calc(30px + 240px);
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 8: EQUIPMENT ═══════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════
+   SECTION: PROFESSIONAL EQUIPMENT
+═══════════════════════════════════════════════ */
+    .equipment-section {
+      padding: 80px 0;
+    }
+
+    .equipment-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .equipment-card {
+      padding: 40px;
+      border: 1px solid rgba(200, 169, 110, 0.4);
+      border-radius: var(--r-lg);
+      background: linear-gradient(135deg, #1a2744, #0d1b35);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      transition: all 0.4s var(--ease);
+    }
+
+    .equipment-card:hover {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #243660, #152244);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(200, 169, 110, 0.3);
+    }
+
+    .equipment-icon {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    .equipment-name {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+
+    .equipment-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text3);
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 9: WHY CHOOSE US ═══════════════════════════════════════════════ */
+    .comparison-section {
+      padding: 80px 0;
+    }
+
+    .comparison-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .comparison-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 70px 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .comparison-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .comparison-column.framecraft {
+      text-align: center;
+    }
+
+    .comparison-item {
+      width: 85%;
+      /* Box width reduce */
+      height: 75px;
+      margin: 0 auto;
+      /* Center the box */
+
+      display: flex;
+      justify-content: center;
+      /* Horizontal center */
+      align-items: center;
+      /* Vertical center */
+      text-align: center;
+
+      padding: 20px;
+      border-radius: var(--r-md);
+      font-size: 0.95rem;
+      line-height: 1.6;
+
+      border: 1px solid var(--border);
+
+      transition: all .3s var(--ease);
+    }
+
+    .comparison-column.framecraft .comparison-item {
+      background: linear-gradient(135deg, rgba(200, 169, 110, 0.1), transparent);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .comparison-column.others {
+      text-align: center;
+    }
+
+    .comparison-divider {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 20px;
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 10: TESTIMONIALS ═══════════════════════════════════════════════ */
+    .testimonials-section-bg {
+      position: relative;
+      background-image: url('images/aboutpageTESTIMONIALS4.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      overflow: hidden;
+      min-height: 600px;
+      transition: background-image 0.8s ease-in-out;
+    }
+
+    .testimonials-section-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+          rgba(8, 8, 8, 0.85) 0%,
+          rgba(8, 8, 8, 0.75) 50%,
+          rgba(8, 8, 8, 0.85) 100%);
+      z-index: 1;
+    }
+
+    .testimonials-section-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .testimonials-section {
+      padding: 80px 0;
+    }
+
+    .testimonials-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .testimonials-slider {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      padding: 60px 50px;
+      border: 2px solid var(--gold);
+      border-radius: var(--r-lg);
+      background: transparent;
+      backdrop-filter: none;
+      text-align: center;
+      display: none;
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+      position: relative;
+      width: 100%;
+      box-shadow: none;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    .testimonial-card.active {
+      display: block;
+      opacity: 1;
+      position: relative;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .testimonial-card.active:hover {
+      transform: scale(1.02);
+      border-color: #E2C99A;
+    }
+
+    .testimonial-quote {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 30px;
+      line-height: 1.8;
+      letter-spacing: 0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .testimonial-author {
+      font-size: 0.95rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .testimonial-role {
+      font-size: 0.82rem;
+      color: var(--text3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .testimonial-nav {
+      text-align: center;
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .testimonial-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--white20);
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      border: 1px solid var(--border);
+    }
+
+    .testimonial-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 11: AWARDS ═══════════════════════════════════════════════ */
+
+    .awards-section {
+      padding: 80px 0;
+    }
+
+    .awards-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .awards-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+      gap: 30px;
+    }
+
+    /* CARD */
+
+    .award-logo {
+
+      position: relative;
+
+      overflow: hidden;
+
+      min-height: 220px;
+
+      border-radius: 22px;
+
+      border: 1px solid rgba(255, 255, 255, .08);
+
+      cursor: pointer;
+
+      transition: .45s ease;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, .15);
+
+    }
+
+    /* IMAGE */
+
+    .award-logo img {
+
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform .7s ease;
+
+    }
+
+    /* OVERLAY */
+
+    .award-overlay {
+
+      position: absolute;
+
+      inset: 0;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      text-align: center;
+
+      padding: 25px;
+
+      background: linear-gradient(rgba(0, 0, 0, .25),
+          rgba(0, 0, 0, .65));
+
+      transition: .45s ease;
+    }
+
+    /* TEXT */
+
+    .award-text {
+
+      color: #fff;
+
+      font-size: .92rem;
+
+      font-weight: 600;
+
+      letter-spacing: .12em;
+
+      text-transform: uppercase;
+
+      line-height: 1.7;
+
+      text-shadow:
+        0 3px 12px rgba(0, 0, 0, .7);
+
+    }
+
+    .award-text span {
+
+      display: block;
+
+      margin-top: 10px;
+
+      color: var(--gold);
+
+      font-size: .82rem;
+
+      letter-spacing: .18em;
+
+    }
+
+    /* HOVER */
+
+    .award-logo:hover {
+
+      transform: translateY(-10px);
+
+      border-color: var(--gold);
+
+      box-shadow:
+        0 25px 50px rgba(200, 169, 110, .25);
+
+    }
+
+    .award-logo:hover img {
+
+      transform: scale(1.12);
+
+    }
+
+    .award-logo:hover .award-overlay {
+
+      background: linear-gradient(rgba(0, 0, 0, .10),
+          rgba(0, 0, 0, .45));
+
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px) {
+
+      .awards-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 18px;
+
+      }
+
+      .award-logo {
+
+        min-height: 170px;
+
+      }
+
+      .award-text {
+
+        font-size: .78rem;
+
+      }
+
+      .award-text span {
+
+        font-size: .72rem;
+
+      }
+
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 12: TEAM ═══════════════════════════════════════════════ */
+    .team-section {
+      padding: 80px 0;
+    }
+
+    .team-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .team-card {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      transition: all 0.4s var(--ease);
+    }
+
+    .team-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-12px);
+      box-shadow: 0 20px 60px rgba(200, 169, 110, 0.15);
+    }
+
+    .team-img {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .team-card:hover .team-img img {
+      transform: scale(1.05);
+    }
+
+    .team-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(8, 8, 8, 0.8), rgba(8, 8, 8, 0.3));
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-card:hover .team-overlay {
+      opacity: 1;
+    }
+
+    .team-social {
+      display: flex;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .team-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s var(--ease);
+    }
+
+    .team-social a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(200, 169, 110, 0.3);
+    }
+
+    .team-info {
+      padding: 24px;
+    }
+
+    .team-name {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .team-role {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════════ SECTION 13: CTA ═══════════════════════════════════════════════ */
+    .cta-section {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .cta-content h2 {
+      margin-bottom: 20px;
+    }
+
+    .cta-content .t-body {
+      max-width: 600px;
+      margin: 20px auto 40px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ═══════════════════════════════════════════════ ANIMATIONS ═══════════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes blur {
+      from {
+        backdrop-filter: blur(0px);
+      }
+
+      to {
+        backdrop-filter: blur(10px);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.8s var(--ease) forwards;
+      opacity: 0;
+    }
+
+    .fade-left {
+      animation: fadeLeft 0.8s var(--ease) forwards;
+      opacity: 0;
+    }
+
+    .fade-right {
+      animation: fadeRight 0.8s var(--ease) forwards;
+      opacity: 0;
+    }
+
+    /* ═══════════════════════════════════════════════ RESPONSIVE ═══════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .hero-about {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-about-img {
+        height: 350px;
+      }
+
+      .story-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .story-img {
+        height: 400px;
+      }
+
+      .comparison-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .comparison-column.framecraft {
+        text-align: left;
+      }
+
+      .comparison-divider {
+        display: none;
+      }
+
+      .process-timeline::before {
+        left: 20px;
+      }
+
+      .process-item {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .process-item:nth-child(even) {
+        direction: ltr;
+      }
+
+      .process-dot {
+        left: 20px;
+      }
+
+      .philosophy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .equipment-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonials-section-bg {
+        background-attachment: scroll;
+      }
+
+      .testimonial-card {
+        padding: 30px;
+      }
+
+      .section-pad {
+        padding: 4rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        padding: 0 1.5rem;
+      }
+
+      .hero-about-img {
+        height: 250px;
+      }
+
+      .story-img {
+        height: 300px;
+      }
+
+      .founder-img {
+        width: 200px;
+        height: 200px;
+      }
+
+      .founder-quote {
+        font-size: 1.3rem;
+      }
+
+      .number-value {
+        font-size: 2.4rem;
+      }
+
+      .process-timeline::before {
+        left: 15px;
+      }
+
+      .process-dot {
+        width: 12px;
+        height: 12px;
+      }
+
+      .equipment-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .numbers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .t-section {
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+      }
+
+      .section-pad {
+        padding: 3rem 0;
+      }
+    }
+
+    /*-------------*/
+    #themeToggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+
+    #themeToggle:hover {
+      border-color: var(--gold);
+      background: var(--gold-glow);
+    }
+
+
+    /*========================================*/
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    footer {
+      background: var(--bg2);
+      padding: 5rem 2rem 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    body.light-theme footer {
+      background: var(--bg3);
+      border-top: 1px solid rgba(184, 134, 11, 0.15);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-brand-text {
+      font-size: 0.9rem;
+      color: var(--text3);
+      line-height: 1.8;
+      margin-top: 1rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-ic {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border2);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: all 0.3s var(--ease);
+    }
+
+    .social-ic:hover {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .social-ic svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-col h5 {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col a {
+      font-size: 0.85rem;
+      color: var(--text3);
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: var(--text3);
+    }
+
+    .footer-bottom a {
+      color: var(--text3);
+      transition: color 0.2s;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--gold);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════════ NAVIGATION ═══════════════════════════════════════════════ -->
+  <nav id="nav">
+    <a href="landingpage.html" class="nav-logo">Frame<span>Craft</span></a>
+    <ul class="nav-center">
+      <li><a href="landingpage.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="server.html">Services</a></li>
+      <li><a href="Portfolio.html">Portfolio</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="landingpage.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="landingpage.html#contact" class="nav-book">Book Now</a>
+      <button class="ham" id="ham" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <button id="themeToggle" class="theme-btn">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu">
+    <a href="about.html" class="mm-link">About</a>
+    <a href="server.html" class="mm-link">Services</a>
+    <a href="Portfolio.html" class="mm-link">Portfolio</a>
+    <a href="pricing.html" class="mm-link">Pricing</a>
+    <a href="landingpage.html#contact" class="mm-link">Contact</a>
+    <a href="landingpage.html#contact" class="btn btn-gold" style="margin-top:1rem"><span>Book a Session</span></a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 1: HERO ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <div class="hero-about">
+      <div class="hero-about-content fade-left">
+        <div class="t-eyebrow">About FrameCraft</div>
+        <h1 class="t-hero">We Don't Just Capture Moments, We Create <em>Timeless Stories.</em></h1>
+        <p class="t-body">Every photograph is a window into emotion. Since 2012, we've been preserving the most precious
+          moments in life—the laughter, the tears, the quiet intimacy that makes memories matter.</p>
+      </div>
+      <div class="hero-about-img fade-right">
+        <img src="images/aboutpage1.png" alt="FrameCraft Hero">
+        <div class="particle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; top: 40%; animation-delay: 0.5s;"></div>
+        <div class="particle" style="left: 80%; top: 30%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 70%; top: 70%; animation-delay: 1.5s;"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════ SECTION 2: OUR STORY ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <h2 class="t-section" style="text-align: center; margin-bottom: 60px; opacity: 0;" data-animate="fade-up">Our
+      <em>Story</em>
+    </h2>
+    <div class="story-section">
+      <div class="story-timeline" data-animate="fade-left">
+        <div class="timeline-item">
+          <div class="timeline-year">2012</div>
+          <div class="timeline-text">FrameCraft was born from a simple idea: that every moment deserves to be remembered
+            as beautifully as it was felt.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2015</div>
+          <div class="timeline-text">After documenting 100+ weddings, we realized our superpower wasn't just
+            photography—it was storytelling.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2018</div>
+          <div class="timeline-text">We expanded our vision, winning multiple international awards and building a team
+            of passionate visual artists.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-text">Today, FrameCraft stands as a beacon of luxury photography, trusted by over 1000
+            families worldwide.</div>
+        </div>
+      </div>
+      <div class="story-gallery" data-animate="fade-right">
+
+        <div class="gallery-item big">
+          <img src="images/Portfolio1.1.png" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="images/Portfolio1.2.png" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="images/Portfolio1.3.png" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="images/Portfolio1.4.png" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="images/Portfolio1.5.png" alt="">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 3: FOUNDER ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad founder-section">
+    <div class="founder-img fade-up">
+      <img src="images/aboutpageprofile1.png" alt="Founder">
+    </div>
+    <h3 class="founder-name fade-up" style="animation-delay: 0.1s;">Nikitha Varma</h3>
+    <p class="founder-title fade-up" style="animation-delay: 0.2s;">Founder & Creative Director</p>
+    <div class="founder-signature fade-up" style="animation-delay: 0.3s;">Nikitha</div>
+    <p class="founder-quote fade-up" style="animation-delay: 0.4s;">"<em>Every photograph should make someone feel the
+        moment again.</em> That's not just our philosophy—it's our promise."</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 4: NUMBERS ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <div class="numbers-bg"></div>
+    <div class="numbers-grid">
+      <div class="number-item fade-up">
+        <div class="number-value" data-count="1000">1000+</div>
+        <div class="number-label">Happy Clients</div>
+      </div>
+      <div class="number-item fade-up" style="animation-delay: 0.1s;">
+        <div class="number-value" data-count="250">250+</div>
+        <div class="number-label">Luxury Weddings</div>
+      </div>
+      <div class="number-item fade-up" style="animation-delay: 0.2s;">
+        <div class="number-value" data-count="18">18+</div>
+        <div class="number-label">Awards</div>
+      </div>
+      <div class="number-item fade-up" style="animation-delay: 0.3s;">
+        <div class="number-value" data-count="12">12</div>
+        <div class="number-label">Years Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 5: PHILOSOPHY ═══════════════════════════════════════════════ -->
+  <!-- ═══════════════════════════════════════════════
+     SECTION 5: OUR PHILOSOPHY
+═══════════════════════════════════════════════ -->
+
+  <section class="wrap section-pad philosophy-section">
+
+    <h2 class="t-section philosophy-title" data-animate="fade-up">
+      Our <em>Philosophy</em>
+    </h2>
+
+    <div class="philosophy-grid">
+
+      <!-- CARD 1 -->
+
+      <div class="philosophy-card fade-up">
+
+        <img src="images/aboutpage2.png" alt="Emotion First">
+
+        <div class="philosophy-content">
+
+          <div class="philosophy-number">
+            01
+          </div>
+
+          <h3 class="philosophy-title-card">
+            Emotion First
+          </h3>
+
+          <p class="philosophy-text">
+            Every photograph begins with genuine emotion.
+            We capture real smiles, tears, laughter and
+            unforgettable human connections.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="philosophy-card fade-up" style="animation-delay:.1s;">
+
+        <img src="images/aboutpage.png" alt="Story Driven">
+
+        <div class="philosophy-content">
+
+          <div class="philosophy-number">
+            02
+          </div>
+
+          <h3 class="philosophy-title-card">
+            Story Driven
+          </h3>
+
+          <p class="philosophy-text">
+            Every wedding tells a unique story.
+            We document every chapter naturally,
+            beautifully and artistically.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="philosophy-card fade-up" style="animation-delay:.2s;">
+
+        <img src="images/aboutpage3.png" alt="Light Obsessed">
+
+        <div class="philosophy-content">
+
+          <div class="philosophy-number">
+            03
+          </div>
+
+          <h3 class="philosophy-title-card">
+            Light Obsessed
+          </h3>
+
+          <p class="philosophy-text">
+            Natural light creates timeless beauty.
+            Every frame is carefully crafted using
+            perfect light and cinematic composition.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="philosophy-card fade-up" style="animation-delay:.3s;">
+
+        <img src="images/aboutpage4.png" alt="Memory Making">
+
+        <div class="philosophy-content">
+
+          <div class="philosophy-number">
+            04
+          </div>
+
+          <h3 class="philosophy-title-card">
+            Memory Making
+          </h3>
+
+          <p class="philosophy-text">
+            We create timeless heirlooms that
+            families will cherish forever,
+            generation after generation.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 6: BEHIND THE SCENES ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <h2 class="t-section bts-title" data-animate="fade-up">Behind The <em>Scenes</em></h2>
+    <div class="bts-collage">
+      <div class="bts-item fade-up">
+        <img src="images/scenes.png" alt="Drone">
+        <div class="bts-label">Drone Photography</div>
+      </div>
+      <div class="bts-item fade-up" style="animation-delay: 0.1s;">
+        <img src="images/scenes1.png" alt="Wedding">
+        <div class="bts-label">Wedding Day</div>
+      </div>
+      <div class="bts-item fade-up" style="animation-delay: 0.2s;">
+        <img src="images/scenes2.png" alt="Camera">
+        <div class="bts-label">In Action</div>
+      </div>
+      <div class="bts-item fade-up" style="animation-delay: 0.3s;">
+        <img src="images/scenes3.png" alt="Editing">
+        <div class="bts-label">Post Production</div>
+      </div>
+      <div class="bts-item fade-up" style="animation-delay: 0.4s;">
+        <img src="images/scenes5.png" alt="Team">
+        <div class="bts-label">Team Spirit</div>
+      </div>
+      <div class="bts-item fade-up" style="animation-delay: 0.5s;">
+        <img src="images/scenes6.png" alt="Creative">
+        <div class="bts-label">Creative Process</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 7: CREATIVE PROCESS ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <h2 class="t-section process-title" data-animate="fade-up">Our Creative <em>Process</em></h2>
+    <div class="process-timeline">
+      <div class="process-item fade-left">
+        <div class="process-content">
+          <div class="process-number">01</div>
+          <h3>Consultation</h3>
+          <p>We start with a conversation. Understanding your vision, your story, and what matters most to you is
+            foundational to everything we create.</p>
+        </div>
+        <div class="process-dot"></div>
+      </div>
+      <div class="process-item fade-right">
+        <div class="process-content">
+          <div class="process-number">02</div>
+          <h3>Planning</h3>
+          <p>Strategic planning ensures every moment is captured. We scout locations, plan timing, and prepare for the
+            beauty of spontaneity.</p>
+        </div>
+        <div class="process-dot"></div>
+      </div>
+      <div class="process-item fade-left">
+        <div class="process-content">
+          <div class="process-number">03</div>
+          <h3>The Shoot</h3>
+          <p>This is where magic happens. Our team moves with intention, capturing authentic moments and crafting
+            composed shots.</p>
+        </div>
+        <div class="process-dot"></div>
+      </div>
+      <div class="process-item fade-right">
+        <div class="process-content">
+          <div class="process-number">04</div>
+          <h3>Post Production</h3>
+          <p>In our studio, raw footage becomes art. Every image is color-graded, retouched, and refined to perfection.
+          </p>
+        </div>
+        <div class="process-dot"></div>
+      </div>
+      <div class="process-item fade-left">
+        <div class="process-content">
+          <div class="process-number">05</div>
+          <h3>Delivery</h3>
+          <p>Your gallery is ready. Every image tells a story, every sequence flows like a film. Your memories,
+            preserved forever.</p>
+        </div>
+        <div class="process-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 8: EQUIPMENT ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <h2 class="t-section equipment-title" data-animate="fade-up">Professional <em>Equipment</em></h2>
+    <div class="equipment-grid">
+      <div class="equipment-card fade-up">
+        <div class="equipment-icon">📷</div>
+        <div class="equipment-name">Sony A1</div>
+        <div class="equipment-desc">Professional full-frame mirrorless for uncompromising image quality</div>
+      </div>
+      <div class="equipment-card fade-up" style="animation-delay: 0.1s;">
+        <div class="equipment-icon">📷</div>
+        <div class="equipment-name">Canon R5</div>
+        <div class="equipment-desc">Backup system with exceptional low-light performance</div>
+      </div>
+      <div class="equipment-card fade-up" style="animation-delay: 0.2s;">
+        <div class="equipment-icon">🚁</div>
+        <div class="equipment-name">DJI Inspire 3</div>
+        <div class="equipment-desc">Cinematic drone footage for unique perspectives</div>
+      </div>
+      <div class="equipment-card fade-up" style="animation-delay: 0.3s;">
+        <div class="equipment-icon">🎬</div>
+        <div class="equipment-name">DJI Ronin 4D</div>
+        <div class="equipment-desc">Stabilized motion for fluid, cinematic videos</div>
+      </div>
+      <div class="equipment-card fade-up" style="animation-delay: 0.4s;">
+        <div class="equipment-icon">💡</div>
+        <div class="equipment-name">Profoto Lighting</div>
+        <div class="equipment-desc">Premium flash systems for precise light control</div>
+      </div>
+      <div class="equipment-card fade-up" style="animation-delay: 0.5s;">
+        <div class="equipment-icon">🎯</div>
+        <div class="equipment-name">Premium Lenses</div>
+        <div class="equipment-desc">L-series and GM lenses for optical perfection</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 9: WHY CHOOSE US ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <h2 class="t-section comparison-title" data-animate="fade-up">Why Choose <em>FrameCraft</em></h2>
+    <div class="comparison-wrapper">
+      <div class="comparison-column others">
+        <div class="comparison-item fade-left">Traditional approach</div>
+        <div class="comparison-item fade-left" style="animation-delay: 0.1s;">Limited editing</div>
+        <div class="comparison-item fade-left" style="animation-delay: 0.2s;">Generic style</div>
+        <div class="comparison-item fade-left" style="animation-delay: 0.3s;">Quick turnaround</div>
+        <div class="comparison-item fade-left" style="animation-delay: 0.4s;">Standard deliverables</div>
+      </div>
+      <div class="comparison-divider">
+        <div>VS</div>
+      </div>
+      <div class="comparison-column framecraft">
+        <div class="comparison-item fade-right">Cinematic storytelling</div>
+        <div class="comparison-item fade-right" style="animation-delay: 0.1s;">Meticulous curation</div>
+        <div class="comparison-item fade-right" style="animation-delay: 0.2s;">Signature aesthetic</div>
+        <div class="comparison-item fade-right" style="animation-delay: 0.3s;">Perfection takes time</div>
+        <div class="comparison-item fade-right" style="animation-delay: 0.4s;">Luxury presentation</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 10: TESTIMONIALS ═══════════════════════════════════════════════ -->
+  <section class="testimonials-section-bg" id="testimonials-bg">
+    <div class="testimonials-section-overlay"></div>
+    <div class="wrap section-pad testimonials-section-content">
+      <h2 class="t-section testimonials-title" data-animate="fade-up">What Our Clients <em>Say</em></h2>
+      <div class="testimonials-slider">
+        <div class="testimonial-card active fade-up" ">
+          <p class=" testimonial-quote">"FrameCraft didn't just photograph our wedding—they captured the soul of our
+          love story. Every image takes us back to that perfect day."</p>
+          <p class="testimonial-author">Priya & Rohan</p>
+          <p class="testimonial-role">Wedding Client, 2023</p>
+        </div>
+
+        <div class="testimonial-card fade-up" ">
+          <p class=" testimonial-quote">"Working with Arjun's team was transformative. They understood our brand's
+          vision and brought it to life in ways we hadn't imagined."</p>
+          <p class="testimonial-author">Vikram Luxury Hotels</p>
+          <p class="testimonial-role">Corporate Client, 2024</p>
+        </div>
+
+        <div class="testimonial-card fade-up" ">
+          <p class=" testimonial-quote">"The attention to detail, the creativity, the professionalism—FrameCraft sets
+          the gold standard for premium photography."</p>
+          <p class="testimonial-author">Anjali Sharma</p>
+          <p class="testimonial-role">Portrait Client, 2023</p>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <p class="testimonial-quote">"Beyond photography, they're memory keepers. Our maternity shoot is a masterpiece
+            we'll treasure forever."</p>
+          <p class="testimonial-author">Neha & Aditya</p>
+          <p class="testimonial-role">Maternity Client, 2024</p>
+        </div>
+      </div>
+      <div class="testimonial-nav">
+        <div class="testimonial-dot active" data-slide="0"></div>
+        <div class="testimonial-dot" data-slide="1"></div>
+        <div class="testimonial-dot" data-slide="2"></div>
+        <div class="testimonial-dot" data-slide="3"></div>
+      </div>
+    </div>
+  </section>
+  <!-- ═══════════════════════════════════════════════ SECTION 11: AWARDS ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <h2 class="t-section awards-title" data-animate="fade-up">
+      Awards & <em>Recognition</em>
+    </h2>
+
+    <div class="awards-grid">
+
+      <!-- Award 1 -->
+      <div class="award-logo fade-up">
+        <img src="images/award1.png" alt="Fearless Awards">
+
+        <div class="award-overlay">
+          <div class="award-text">
+            Fearless Awards<br>
+            <span>2023 Winner</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Award 2 -->
+      <div class="award-logo fade-up" style="animation-delay:0.1s;">
+        <img src="images/award2.png" alt="International Photography Excellence">
+
+        <div class="award-overlay">
+          <div class="award-text">
+            International Photography<br>
+            <span>Excellence 2022</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Award 3 -->
+      <div class="award-logo fade-up" style="animation-delay:0.2s;">
+        <img src="images/award3.png" alt="WeddingWire Platinum">
+
+        <div class="award-overlay">
+          <div class="award-text">
+            WeddingWire<br>
+            <span>Platinum</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Award 4 -->
+      <div class="award-logo fade-up" style="animation-delay:0.3s;">
+        <img src="images/award4.png" alt="Indian Weddings">
+
+        <div class="award-overlay">
+          <div class="award-text">
+            Indian Weddings<br>
+            <span>Best Studio 2023</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Award 5 -->
+      <div class="award-logo fade-up" style="animation-delay:0.4s;">
+        <img src="images/award5.png" alt="European Photography">
+
+        <div class="award-overlay">
+          <div class="award-text">
+            European Photography<br>
+            <span>Gold Award 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Award 6 -->
+      <div class="award-logo fade-up" style="animation-delay:0.5s;">
+        <img src="images/award6.png" alt="Conservation Visual Arts">
+
+        <div class="award-overlay">
+          <div class="award-text">
+            Conservation<br>
+            <span>Visual Arts 2023</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 12: TEAM ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad">
+    <h2 class="t-section team-title" data-animate="fade-up">Meet Our <em>Team</em></h2>
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-img">
+          <img src="images/ourteam.png" alt="Arjun">
+          <div class="team-overlay">
+            <div class="team-social">
+              <a href="#" title="Instagram">f</a>
+              <a href="#" title="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Arjun Sharma</div>
+          <div class="team-role">Founder & Director</div>
+        </div>
+      </div>
+      <div class="team-card fade-up" style="animation-delay: 0.1s;">
+        <div class="team-img">
+          <img src="images/ourteam1.png" alt="Priya">
+          <div class="team-overlay">
+            <div class="team-social">
+              <a href="#" title="Instagram">f</a>
+              <a href="#" title="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Priya Desai</div>
+          <div class="team-role">Lead Photographer</div>
+        </div>
+      </div>
+      <div class="team-card fade-up" style="animation-delay: 0.2s;">
+        <div class="team-img">
+          <img src="images/ourteam2.png" alt="Rahul">
+          <div class="team-overlay">
+            <div class="team-social">
+              <a href="#" title="Instagram">f</a>
+              <a href="#" title="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Rahul Mehta</div>
+          <div class="team-role">Cinematographer</div>
+        </div>
+      </div>
+      <div class="team-card fade-up" style="animation-delay: 0.3s;">
+        <div class="team-img">
+          <img src="images/ourteam3.png" alt="Kavya">
+          <div class="team-overlay">
+            <div class="team-social">
+              <a href="#" title="Instagram">f</a>
+              <a href="#" title="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Kavya Iyer</div>
+          <div class="team-role">Editor & Color Specialist</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECTION 13: CTA ═══════════════════════════════════════════════ -->
+  <section class="wrap section-pad cta-section">
+    <div class="cta-content fade-up">
+      <h2 class="t-section">Ready to Tell Your <em>Story?</em></h2>
+      <p class="t-body">Let's create something timeless together. Book a consultation with FrameCraft today and discover
+        how we capture the essence of your moments.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-gold"><span>Book Consultation</span></button>
+        <button class="btn btn-outline">View Portfolio</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ FOOTER ═══════════════════════════════════════════════ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="nav-logo" style="color: var(--text);">Frame<span>Craft</span></a>
+          <p class="footer-brand-text">Professional photography, videography, drone coverage and content creation —
+            capturing what matters, beautifully.</p>
+          <div class="socials">
+            <a href="#" class="social-ic" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" class="social-ic" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+              </svg>
+            </a>
+            <a href="#" class="social-ic" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-ic" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Photography</a></li>
+            <li><a href="#services">Videography</a></li>
+            <li><a href="#services">Drone Coverage</a></li>
+            <li><a href="#services">Content Creation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Portfolio</h5>
+          <ul>
+            <li><a href="#">Weddings</a></li>
+            <li><a href="#">Corporate</a></li>
+            <li><a href="#">Portraits</a></li>
+            <li><a href="#">Real Estate</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#packages">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+
+
+      <div class="footer-bottom">
+        <p>© 2026 FrameCraft Studio. All rights reserved.</p>
+        <p>Crafted with care · <a href="#">Hyderabad, India</a></p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // ─── Navigation Scroll Effect ───
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // ─── Theme Toggle ───
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      if (document.body.classList.contains('light-theme')) {
+        themeBtn.textContent = '☀️';
+        localStorage.setItem('theme', 'light');
+      } else {
+        themeBtn.textContent = '🌙';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.add('light-theme');
+      themeBtn.textContent = '☀️';
+    }
+
+    // ─── Intersection Observer for Animations ───
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+          const animClass = entry.target.getAttribute('data-animate') || entry.target.classList[0];
+          entry.target.classList.add('animated');
+          entry.target.style.opacity = '1';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('[data-animate], .fade-up, .fade-left, .fade-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ─── Counter Animation ───
+    function animateCounter(element, target) {
+      let current = 0;
+      const increment = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        element.textContent = current.toLocaleString() + (element.getAttribute('data-count') === '1000' ? '+' : element.getAttribute('data-count') === '250' ? '+' : element.getAttribute('data-count') === '18' ? '+' : '');
+      }, 30);
+    }
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          const target = parseInt(entry.target.getAttribute('data-count'));
+          animateCounter(entry.target, target);
+          entry.target.dataset.animated = 'true';
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('[data-count]').forEach(el => {
+      counterObserver.observe(el);
+    });
+
+    // ─── Testimonials Slider ───
+    // ─── Testimonials Slider with Multi-Image Background ───
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.testimonial-card');
+    const dots = document.querySelectorAll('.testimonial-dot');
+    const testimonialsBg = document.getElementById('testimonials-bg');
+
+    function showSlide(n) {
+      const prevActive = document.querySelector('.testimonial-card.active');
+      const nextSlide = slides[n];
+
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[n].classList.add('active');
+
+      if (prevActive && prevActive !== nextSlide) {
+        // Fade out old card in place (keep it relative so height stays)
+        prevActive.style.opacity = '0';
+        prevActive.style.transform = 'scale(0.95)';
+
+        setTimeout(() => {
+          prevActive.classList.remove('active');
+          prevActive.style.opacity = '';
+          prevActive.style.transform = '';
+          nextSlide.classList.add('active');
+        }, 600);
+      } else {
+        slides.forEach(slide => slide.classList.remove('active'));
+        nextSlide.classList.add('active');
+      }
+
+      // Background image change
+      const imageName = nextSlide.getAttribute('data-image');
+      if (imageName) {
+        testimonialsBg.style.backgroundImage = `url('images/${imageName}')`;
+      }
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentSlide = index;
+        showSlide(currentSlide);
+      });
+    });
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 2000);
+
+    showSlide(0);
+
+    // ─── Lucide Icons ───
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

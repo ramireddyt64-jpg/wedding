@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services — Premium Photography & Videography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400&display=swap"
+    rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ═══════════════════════════════════════════════
+       TOKENS (MATCHING LANDING PAGE)
+    ═══════════════════════════════════════════════ */
+    :root {
+      --bg: #080808;
+      --bg2: #0e0e0e;
+      --bg3: #141414;
+      --bg4: #1a1a1a;
+      --surface: #1e1e1e;
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(200, 169, 110, 0.2);
+
+      --gold: #C8A96E;
+      --gold2: #E2C99A;
+      --gold3: #9A7840;
+      --gold-glow: rgba(200, 169, 110, 0.15);
+
+      --white: #FFFFFF;
+      --white80: rgba(255, 255, 255, 0.80);
+      --white50: rgba(255, 255, 255, 0.50);
+      --white20: rgba(255, 255, 255, 0.20);
+      --white08: rgba(255, 255, 255, 0.08);
+
+      --text: #ffffff;
+      --text2: rgba(255, 255, 255, 0.8);
+      --text3: rgba(255, 255, 255, 0.5);
+
+      --display: 'Playfair Display', Georgia, serif;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'Space Mono', monospace;
+
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 24px;
+
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    body.light-theme {
+      --bg: #F5F0E8;
+      --bg2: #EDE8DC;
+      --bg3: #E5DFD0;
+      --bg4: #DDD7C8;
+      --surface: #FFFFFF;
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(184, 134, 11, 0.25);
+      --gold: #B8860B;
+      --gold2: #D4A017;
+      --gold3: #8B6914;
+      --gold-glow: rgba(184, 134, 11, 0.10);
+      --text: #1C1810;
+      --text2: #2D2416;
+      --text3: #6B5E42;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: var(--body);
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold3);
+      border-radius: 2px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    .t-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .t-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .t-hero {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .t-hero em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .t-section {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .t-section em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .t-card {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .t-body {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text3);
+    }
+
+    .t-body-sm {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #080808;
+      padding: 0.95rem 2.2rem;
+      border-radius: 3px;
+      box-shadow: 0 4px 20px rgba(200, 169, 110, 0.25);
+    }
+
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200, 169, 110, 0.4);
+    }
+
+    .btn-gold:hover::after {
+      transform: translateX(0);
+    }
+
+    .btn-gold span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-pad {
+      padding: 6rem 0;
+    }
+
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 3rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #080808;
+      transition: all 0.4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    #nav.scrolled {
+      background: #080808;
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-center a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text3);
+      padding: 0.5rem 1.2rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-center a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 1.2rem;
+      right: 1.2rem;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .nav-center a:hover,
+    .nav-center a.active {
+      color: var(--gold);
+    }
+
+    .nav-center a:hover::after,
+    .nav-center a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-book {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #080808;
+      transition: all 0.3s;
+      box-shadow: 0 2px 12px rgba(200, 169, 110, 0.25);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-book:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(200, 169, 110, 0.4);
+    }
+
+    .ham {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .ham span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--text);
+      transition: 0.3s;
+    }
+
+    /* Light theme nav */
+    body.light-theme #nav {
+      background: #F5F0E8;
+    }
+
+    body.light-theme #nav.scrolled {
+      background: #F5F0E8;
+    }
+
+    body.light-theme .nav-center a {
+      color: #6B5E42;
+    }
+
+    body.light-theme .nav-center a:hover,
+    body.light-theme .nav-center a.active {
+      color: var(--gold);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+    }
+
+    #mobile-menu.active {
+      display: flex;
+    }
+
+    .mm-link {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    .mm-link:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 1024px) {
+      .nav-center {
+        display: none;
+      }
+
+      .ham {
+        display: flex;
+      }
+    }
+
+    #hero {
+      padding-top: 140px;
+      padding-bottom: 80px;
+      background: var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 550px;
+    }
+
+    .hero-content .t-hero {
+      margin-bottom: 2rem;
+    }
+
+    .hero-content .t-body {
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-image {
+      position: relative;
+      aspect-ratio: 16 / 12;
+      /* ← Responsive sizing, no fixed height */
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200, 169, 110, 0.1), transparent 60%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .divider-mandala {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2.5rem 0;
+      background: var(--bg);
+      overflow: hidden;
+      margin: 4rem 0;
+    }
+
+    .divider-mandala::before,
+    .divider-mandala::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    }
+
+    .divider-mandala-icon {
+      color: var(--gold);
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .luxury-divider {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin: 40px 0;
+    }
+
+    .luxury-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right,
+          transparent,
+          var(--gold),
+          transparent);
+    }
+
+    .divider-icon {
+      padding: 0 20px;
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+
+    .services-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+      overflow-x: auto;
+    }
+
+    .svc-tab {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.25rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text3);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .svc-tab.active {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .svc-tab:hover:not(.active) {
+      color: var(--text);
+    }
+
+    .services-panel {
+      display: none;
+    }
+
+    .services-panel.active {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      background: transparent;
+    }
+
+    .svc-card {
+      background: var(--bg2);
+      padding: 2rem;
+      transition: all 0.35s var(--ease);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 300px;
+    }
+
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold3), var(--gold), var(--gold2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+      z-index: 2;
+    }
+
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200, 169, 110, 0.04), transparent);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .svc-card:hover {
+      background: var(--bg3);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--border2);
+      border-color: var(--border2);
+    }
+
+    .svc-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .svc-card:hover::after {
+      opacity: 1;
+    }
+
+    body.light-theme .svc-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(184, 134, 11, 0.08);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    body.light-theme .svc-card:hover {
+      background: #FFFDF8;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(184, 134, 11, 0.18), 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-color: rgba(184, 134, 11, 0.3);
+    }
+
+    .svc-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--border2);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+      background: var(--gold-glow);
+      color: var(--gold);
+      transition: all 0.35s var(--ease);
+      position: relative;
+      z-index: 2;
+    }
+
+    .svc-card:hover .svc-icon-wrap {
+      box-shadow: 0 0 30px rgba(200, 169, 110, 0.3);
+      background: rgba(200, 169, 110, 0.2);
+      transform: scale(1.08);
+    }
+
+    .svc-icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.5;
+    }
+
+    .svc-num {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--gold3);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 2;
+      text-transform: uppercase;
+    }
+
+    .svc-card .t-card,
+    .svc-card .t-body-sm {
+      position: relative;
+      z-index: 2;
+    }
+
+    .svc-card .t-body-sm {
+      margin-top: 0.75rem;
+    }
+
+    .svc-list {
+      list-style: none;
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .svc-list li {
+      font-size: 0.78rem;
+      color: var(--text3);
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .svc-list li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.6rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       CTA SECTION WITH BACKGROUND
+    ═══════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════
+   CTA SECTION WITH REAL BACKGROUND IMAGE
+═══════════════════════════════════════════════ */
+
+    #cta-section {
+      position: relative;
+      padding: 8rem 2rem;
+
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.75),
+          rgba(0, 0, 0, 0.75)),
+        url("images/service.png");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #expertise::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+
+      background-image: var(--bg-image);
+
+      background-size: 80%;
+      background-repeat: no-repeat;
+      background-position: center;
+
+      opacity: .25;
+      z-index: 0;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-content .t-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-content .t-body {
+      margin-bottom: 2.5rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ═══════════════════════════════════════════════
+       OUR EXPERTISE SECTION
+    ═══════════════════════════════════════════════ */
+    #expertise {
+      padding: 6rem 0;
+      background: var(--bg);
+      transition: background-color 0.8s ease-out;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .expertise-left {
+      max-width: 500px;
+    }
+
+    .expertise-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .expertise-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .expertise-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin-bottom: 2rem;
+    }
+
+    .expertise-highlight {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .expertise-subheading {
+      color: var(--text);
+      font-style: normal;
+    }
+
+    .expertise-description {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text3);
+      margin-bottom: 2.5rem;
+    }
+
+    .expertise-right {
+      position: relative;
+      height: 450px;
+    }
+
+    .expertise-slider {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .expertise-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .expertise-img.active {
+      opacity: 1;
+    }
+
+    .expertise-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .expertise-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .expertise-dot.active {
+      width: 32px;
+      border-radius: 6px;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .expertise-dot:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+
+    /*=============*/
+    #expertise {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #expertise {
+      position: relative;
+      overflow: hidden;
+      background: transparent !important;
+    }
+
+    #expertise::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+
+      opacity: .18;
+
+      z-index: 0;
+    }
+
+
+    .expertise-grid {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Light theme for expertise */
+    body.light-theme #expertise {
+      background: var(--bg);
+    }
+
+    body.light-theme .expertise-eyebrow {
+      color: #B8860B;
+    }
+
+    body.light-theme .expertise-eyebrow::before {
+      background: #B8860B;
+    }
+
+    body.light-theme .expertise-highlight {
+      color: #B8860B;
+    }
+
+    body.light-theme .expertise-description {
+      color: #6B5E42;
+    }
+
+    @media (max-width: 768px) {
+      .expertise-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .expertise-right {
+        height: 300px;
+      }
+
+      .expertise-title {
+        font-size: 1.8rem;
+      }
+
+      .expertise-eyebrow {
+        margin-bottom: 1rem;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+       PRICING SECTION
+    ═══════════════════════════════════════════════ */
+    #packages {
+      background: var(--bg);
+      padding: 7rem 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .plan {
+      background: var(--bg2);
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s var(--ease);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+      z-index: 1;
+      border-radius: var(--r-md);
+    }
+
+    .plan::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold3), transparent);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .plan::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(200, 169, 110, 0.08) 0%, transparent 80%);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .plan:hover {
+      background: var(--bg3);
+      transform: translateY(-8px);
+      box-shadow: 0 25px 80px rgba(200, 169, 110, 0.15);
+      border-color: var(--border2);
+    }
+
+    .plan:hover::before {
+      opacity: 1;
+    }
+
+    .plan:hover::after {
+      opacity: 1;
+    }
+
+    body.light-theme .plan {
+      background: #FFFFFF;
+      border: 1px solid rgba(184, 134, 11, 0.12);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light-theme .plan:hover {
+      background: #FFFDF8;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(184, 134, 11, 0.18), 0 8px 25px rgba(0, 0, 0, 0.1);
+      border-color: rgba(184, 134, 11, 0.3);
+    }
+
+    .plan.featured {
+      background: linear-gradient(135deg, var(--bg2), var(--bg3));
+      border: 1.5px solid var(--border2);
+      box-shadow: 0 0 50px rgba(200, 169, 110, 0.15), inset 0 0 50px rgba(200, 169, 110, 0.05);
+      scale: 1.05;
+      position: relative;
+      z-index: 2;
+    }
+
+    .plan.featured:hover {
+      transform: translateY(-12px) scale(1.08);
+      box-shadow: 0 0 70px rgba(200, 169, 110, 0.25), inset 0 0 50px rgba(200, 169, 110, 0.08);
+    }
+
+    .plan.featured::before {
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 1;
+    }
+
+    body.light-theme .plan.featured {
+      background: linear-gradient(135deg, #FFFEF0, #FFF8E0);
+      border: 1.5px solid rgba(184, 134, 11, 0.35);
+      box-shadow: 0 12px 50px rgba(184, 134, 11, 0.22), 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .plan-tag {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #080808;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      padding: 0.5rem 1.2rem;
+      display: inline-block;
+      align-self: flex-start;
+      border-radius: 3px;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(200, 169, 110, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .plan-name {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .plan-price {
+      font-family: var(--display);
+      font-size: 2.8rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .plan-price sup {
+      font-size: 0.6em;
+    }
+
+    .plan-per {
+      font-size: 0.8rem;
+      color: var(--text3);
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .plan-features {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .plan-feat {
+      font-size: 0.82rem;
+      color: var(--text3);
+      padding: 0.75rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feat-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: rgba(200, 169, 110, 0.15);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    body.light-theme .plan-feat {
+      color: #2D2416;
+      border-bottom-color: rgba(184, 134, 11, 0.1);
+    }
+
+    body.light-theme .feat-check {
+      background: rgba(184, 134, 11, 0.12);
+      color: var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    footer {
+      background: var(--bg2);
+      padding: 5rem 2rem 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    body.light-theme footer {
+      background: var(--bg3);
+      border-top: 1px solid rgba(184, 134, 11, 0.15);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-brand-text {
+      font-size: 0.9rem;
+      color: var(--text3);
+      line-height: 1.8;
+      margin-top: 1rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-ic {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border2);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: all 0.3s var(--ease);
+    }
+
+    .social-ic:hover {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .social-ic svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-col h5 {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col a {
+      font-size: 0.85rem;
+      color: var(--text3);
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: var(--text3);
+    }
+
+    .footer-bottom a {
+      color: var(--text3);
+      transition: color 0.2s;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--gold);
+    }
+
+    /*---------------------*/
+    /* THEME TOGGLE */
+    #themeToggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+
+    #themeToggle:hover {
+      border-color: var(--gold);
+      background: var(--gold-glow);
+    }
+
+    /*=============*/
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: zoomEffect 6s linear infinite;
+    }
+
+    /*---------------*/
+    .image-card {
+      grid-column: span 2;
+      padding: 0 !important;
+      margin: 0 !important;
+
+      overflow: hidden;
+      height: 100%;
+
+      display: flex;
+      align-items: stretch;
+    }
+
+    .image-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .image-card {
+      grid-column: span 2 !important;
+      /* ← Span 2 columns, fill right side */
+      min-height: 450px;
+      /* ← Make it taller to match text cards */
+    }
+
+    .image-card:hover img {
+      transform: scale(1.08);
+    }
+
+
+
+
+
+    @keyframes zoomEffect {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.08);
+      }
+    }
+
+
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        aspect-ratio: 16 / 12;
+      }
+
+      .t-hero {
+        font-size: 1.8rem;
+      }
+
+      .t-section {
+        font-size: 1.6rem;
+      }
+
+      .section-pad {
+        padding: 4rem 0;
+      }
+
+      .services-panel.active {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .image-card {
+        grid-column: span 1 !important;
+        min-height: 300px;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan.featured {
+        scale: 1;
+      }
+
+      #nav {
+        padding: 0 1.5rem;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .svc-card {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .svc-card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .svc-card:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .svc-card:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    .svc-card:nth-child(5) {
+      animation-delay: 0.4s;
+    }
+
+    .svc-card:nth-child(6) {
+      animation-delay: 0.5s;
+    }
+
+    /* Hamburger menu active state */
+    .ham.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .ham.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .ham.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAVIGATION ─── -->
+  <nav id="nav">
+    <a href="landingpage.html" class="nav-logo">Frame<span>Craft</span></a>
+    <ul class="nav-center">
+      <li><a href="landingpage.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="server.html" class="active">Services</a></li>
+      <li><a href="Portfolio.html">Portfolio</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="landingpage.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="landingpage.html#contact" class="nav-book">Book Now</a>
+      <button class="ham" id="ham" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <button id="themeToggle" class="theme-btn">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu">
+    <a href="about.html" class="mm-link">About</a>
+    <a href="server.html" class="mm-link">Services</a>
+    <a href="Portfolio.html" class="mm-link">Portfolio</a>
+    <a href="pricing.html" class="mm-link">Pricing</a>
+    <a href="landingpage.html#contact" class="mm-link">Contact</a>
+    <a href="landingpage.html#contact" class="btn btn-gold" style="margin-top:1rem"><span>Book a Session</span></a>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="t-eyebrow">Our Expertise</div>
+          <h1 class="t-hero">Complete <em>Photography & Videography</em> Services</h1>
+          <p class="t-body">From weddings to corporate events, we deliver premium visual storytelling across all mediums
+            with professional excellence and artistic vision.</p>
+          <button class="btn btn-gold"><span>Book Consultation</span></button>
+        </div>
+        <div class="hero-image">
+          <img id="heroSlider" src="images/service.png" alt="Photography Services">
+        </div>
+      </div>
+    </div>
+  </section>
+  </section>
+  <div class="luxury-divider">
+    <span></span>
+    <div class="divider-icon">✦ ❖ ✦</div>
+    <span></span>
+  </div>
+  <section class="section-pad" id="services">
+
+    <!-- ─── SERVICES SECTION ─── -->
+    <section class="section-pad" id="services">
+      <div class="wrap">
+        <h2 class="t-section">Photography <em>Services</em></h2>
+
+        <div class="services-tabs">
+          <button class="svc-tab active" data-tab="photography">Photography</button>
+          <button class="svc-tab" data-tab="videography">Videography</button>
+          <button class="svc-tab" data-tab="drone">Drone Services</button>
+          <button class="svc-tab" data-tab="content">Content Creation</button>
+        </div>
+
+        <!-- Photography Panel -->
+        <div class="services-panel active" data-panel="photography">
+          <div class="svc-card">
+
+            <!---------->
+            <div class="svc-icon-wrap"><i data-lucide="camera"></i></div>
+            <div class="svc-num">01</div>
+            <h3 class="t-card">Wedding Photography</h3>
+            <p class="t-body-sm">Capture your special moments with our premium wedding photography services.</p>
+            <ul class="svc-list">
+              <li>Pre-Wedding Shoots</li>
+              <li>Engagement Photography</li>
+              <li>Candid Coverage</li>
+              <li>Album Design</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="users"></i></div>
+            <div class="svc-num">02</div>
+            <h3 class="t-card">Family & Kids</h3>
+            <p class="t-body-sm">Precious moments with your loved ones, beautifully preserved.</p>
+            <ul class="svc-list">
+              <li>Baby Photography</li>
+              <li>Family Portraits</li>
+              <li>Newborn Shoots</li>
+              <li>Kids Photography</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="user"></i></div>
+            <div class="svc-num">03</div>
+            <h3 class="t-card">Portrait Photography</h3>
+            <p class="t-body-sm">Professional portraits that tell your story with elegance and depth.</p>
+            <ul class="svc-list">
+              <li>Fashion Photography</li>
+              <li>Model Portfolios</li>
+              <li>Headshots</li>
+              <li>Couple Shoots</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="briefcase"></i></div>
+            <div class="svc-num">04</div>
+            <h3 class="t-card">Corporate Photography</h3>
+            <p class="t-body-sm">Professional imagery for your business and brand needs.</p>
+            <ul class="svc-list">
+              <li>Event Photography</li>
+              <li>Product Photography</li>
+              <li>Corporate Headshots</li>
+              <li>Branding Shoots</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="utensils"></i></div>
+            <div class="svc-num">05</div>
+            <h3 class="t-card">Food Photography</h3>
+            <p class="t-body-sm">Appetizing food photography for restaurants and brands.</p>
+            <ul class="svc-list">
+              <li>Restaurant Photography</li>
+              <li>Food Styling</li>
+              <li>Menu Photography</li>
+              <li>E-commerce Product</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="building"></i></div>
+            <div class="svc-num">06</div>
+            <h3 class="t-card">Real Estate & Architecture</h3>
+            <p class="t-body-sm">Showcase properties with stunning architectural photography.</p>
+            <ul class="svc-list">
+              <li>Property Photography</li>
+              <li>Interior Shots</li>
+              <li>Aerial Views</li>
+              <li>Virtual Tours</li>
+            </ul>
+          </div>
+          <!---------->
+
+        </div>
+
+        <!-- Videography Panel -->
+        <div class="services-panel" data-panel="videography">
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="video"></i></div>
+            <div class="svc-num">01</div>
+            <h3 class="t-card">Wedding Films</h3>
+            <p class="t-body-sm">Cinematic wedding videography that captures emotion and beauty.</p>
+            <ul class="svc-list">
+              <li>Cinematic Films</li>
+              <li>Pre-Wedding Videos</li>
+              <li>Highlight Reels</li>
+              <li>4K Videography</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="film"></i></div>
+            <div class="svc-num">02</div>
+            <h3 class="t-card">Corporate Videos</h3>
+            <p class="t-body-sm">Professional video production for your business communications.</p>
+            <ul class="svc-list">
+              <li>Corporate Events</li>
+              <li>Product Demo Videos</li>
+              <li>Testimonials</li>
+              <li>Conference Coverage</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="clapperboard"></i></div>
+            <div class="svc-num">03</div>
+            <h3 class="t-card">Creative Content</h3>
+            <p class="t-body-sm">Original creative films and short-form content production.</p>
+            <ul class="svc-list">
+              <li>Music Videos</li>
+              <li>Documentary</li>
+              <li>Short Films</li>
+              <li>Branded Content</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="video"></i></div>
+            <div class="svc-num">04</div>
+            <h3 class="t-card">Social Media Videos</h3>
+            <p class="t-body-sm">Engaging video content optimized for social platforms.</p>
+            <ul class="svc-list">
+              <li>Instagram Reels</li>
+              <li>YouTube Videos</li>
+              <li>TikTok Content</li>
+              <li>Story Videos</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="mic"></i></div>
+            <div class="svc-num">05</div>
+            <h3 class="t-card">Podcast & Audio</h3>
+            <p class="t-body-sm">Professional podcast recording and audio production services.</p>
+            <ul class="svc-list">
+              <li>Podcast Recording</li>
+              <li>Audio Editing</li>
+              <li>Sound Design</li>
+              <li>Voice Over</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="scissors"></i></div>
+            <div class="svc-num">06</div>
+            <h3 class="t-card">Post Production</h3>
+            <p class="t-body-sm">Professional editing and color grading for your footage.</p>
+            <ul class="svc-list">
+              <li>Color Grading</li>
+              <li>Video Editing</li>
+              <li>Motion Graphics</li>
+              <li>VFX & Animation</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Drone Services Panel -->
+        <div class="services-panel" data-panel="drone">
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="plane"></i></div>
+            <div class="svc-num">01</div>
+            <h3 class="t-card">Drone Photography</h3>
+            <p class="t-body-sm">Stunning aerial photography from a unique perspective.</p>
+            <ul class="svc-list">
+              <li>Aerial Shots</li>
+              <li>Event Coverage</li>
+              <li>Landscape Photos</li>
+              <li>Real Estate</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="plane"></i></div>
+            <div class="svc-num">02</div>
+            <h3 class="t-card">Drone Videography</h3>
+            <p class="t-body-sm">Cinematic aerial video content for your project.</p>
+            <ul class="svc-list">
+              <li>Cinematic Reels</li>
+              <li>Wedding Coverage</li>
+              <li>Event Videos</li>
+              <li>Property Tours</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="building-2"></i></div>
+            <div class="svc-num">03</div>
+            <h3 class="t-card">Real Estate Drone</h3>
+            <p class="t-body-sm">Professional property photography and videography.</p>
+            <ul class="svc-list">
+              <li>Property Showcases</li>
+              <li>Resort Photography</li>
+              <li>Virtual Tours</li>
+              <li>Aerial Mapping</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="hard-hat"></i></div>
+            <div class="svc-num">04</div>
+            <h3 class="t-card">Industrial & Survey</h3>
+            <p class="t-body-sm">Aerial inspection and surveying services.</p>
+            <ul class="svc-list">
+              <li>Site Monitoring</li>
+              <li>Inspection Footage</li>
+              <li>Land Survey</li>
+              <li>Progress Reports</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="party-popper"></i></div>
+            <div class="svc-num">05</div>
+            <h3 class="t-card">Event Drone Services</h3>
+            <p class="t-body-sm">Aerial coverage for your special events and celebrations.</p>
+            <ul class="svc-list">
+              <li>Wedding Aerial</li>
+              <li>Birthday Events</li>
+              <li>Corporate Events</li>
+              <li>Grand Openings</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="map-pin"></i></div>
+            <div class="svc-num">06</div>
+            <h3 class="t-card">Tourism & Promotion</h3>
+            <p class="t-body-sm">Aerial content for tourism and promotional campaigns.</p>
+            <ul class="svc-list">
+              <li>Destination Videos</li>
+              <li>Tourism Content</li>
+              <li>Promo Reels</li>
+              <li>Landscape Series</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Content Creation Panel -->
+        <div class="services-panel" data-panel="content">
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="youtube"></i></div>
+            <div class="svc-num">01</div>
+            <h3 class="t-card">YouTube Content</h3>
+            <p class="t-body-sm">Complete YouTube video production and optimization.</p>
+            <ul class="svc-list">
+              <li>Video Production</li>
+              <li>Shorts Creation</li>
+              <li>Thumbnails</li>
+              <li>Channel Branding</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="share-2"></i></div>
+            <div class="svc-num">02</div>
+            <h3 class="t-card">Social Content</h3>
+            <p class="t-body-sm">Engaging content tailored for social media platforms.</p>
+            <ul class="svc-list">
+              <li>Instagram Reels</li>
+              <li>TikTok Videos</li>
+              <li>Facebook Content</li>
+              <li>LinkedIn Posts</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="star"></i></div>
+            <div class="svc-num">03</div>
+            <h3 class="t-card">Influencer Content</h3>
+            <p class="t-body-sm">Professional content creation for influencers and creators.</p>
+            <ul class="svc-list">
+              <li>Vlog Production</li>
+              <li>Content Strategy</li>
+              <li>Collaboration Videos</li>
+              <li>Monetization Support</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="palette"></i></div>
+            <div class="svc-num">04</div>
+            <h3 class="t-card">Design Services</h3>
+            <p class="t-body-sm">Creative design for your visual branding needs.</p>
+            <ul class="svc-list">
+              <li>Logo Design</li>
+              <li>Branding Kits</li>
+              <li>Social Graphics</li>
+              <li>Poster Design</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="zap"></i></div>
+            <div class="svc-num">05</div>
+            <h3 class="t-card">Motion Graphics</h3>
+            <p class="t-body-sm">Professional animations and motion design for content.</p>
+            <ul class="svc-list">
+              <li>Intro/Outro Design</li>
+              <li>Animated Graphics</li>
+              <li>Text Animation</li>
+              <li>Transition Effects</li>
+            </ul>
+          </div>
+
+          <div class="svc-card">
+            <div class="svc-icon-wrap"><i data-lucide="bar-chart-3"></i></div>
+            <div class="svc-num">06</div>
+            <h3 class="t-card">Analytics & Strategy</h3>
+            <p class="t-body-sm">Data-driven content strategy and performance optimization.</p>
+            <ul class="svc-list">
+              <li>Performance Analytics</li>
+              <li>Content Strategy</li>
+              <li>SEO Optimization</li>
+              <li>Growth Strategy</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </section>
+  <div class="luxury-divider">
+    <span></span>
+    <div class="divider-icon"> ♥ </div>
+    <span></span>
+  </div>
+
+  <!-- ─── OUR EXPERTISE SECTION ─── -->
+  <section id="expertise" class="expertise-section">
+    <div class="wrap">
+      <div class="expertise-grid">
+        <!-- Left: Text Content -->
+        <div class="expertise-left">
+          <div class="expertise-eyebrow">WHAT WE CREATE</div>
+          <h2 class="expertise-title">
+            Moments<br>
+            <span class="expertise-highlight">Every Frame &<br>Tells a Beautiful</span><br>
+            <span class="expertise-subheading">Story</span>
+          </h2>
+          <p class="expertise-description">
+            Capturing emotions, traditions and timeless memoriesthat stay with you forever.
+          </p>
+          <a href="#contact" class="btn btn-gold"><span>Book Consultation</span></a>
+        </div>
+
+        <!-- Right: Image Slider with Dynamic Background -->
+        <div class="expertise-right">
+          <div class="expertise-slider" id="expertiseSlider">
+            <div class="expertise-img active" style="background-image: url('images/cartton.png');" data-color="#E8D5B7">
+            </div>
+            <div class="expertise-img" style="background-image: url('images/cartton1.png');" data-color="#D4A574"></div>
+            <div class="expertise-img" style="background-image: url('images/cartton2.png');" data-color="#C99A6E"></div>
+            <div class="expertise-img" style="background-image: url('images/cartton3.png');" data-color="#E2C99A"></div>
+          </div>
+
+          <!-- Carousel Dots -->
+          <div class="expertise-dots" id="expertiseDots">
+            <div class="expertise-dot active" data-slide="0"></div>
+            <div class="expertise-dot" data-slide="1"></div>
+            <div class="expertise-dot" data-slide="2"></div>
+            <div class="expertise-dot" data-slide="3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="luxury-divider">
+    <span></span>
+    <div class="divider-icon"> ❦ </div>
+    <span></span>
+  </div>
+
+  <!-- ─── CTA SECTION ─── -->
+  <section id="cta-section">
+    <div class="cta-content">
+      <h2 class="t-section">Ready to <em>Capture Your Story?</em></h2>
+      <p class="t-body">Get in touch with us today and let's create something extraordinary together. Our team is ready
+        to bring your vision to life with premium photography and videography.</p>
+      <button class="btn btn-gold"><span>Schedule Consultation</span></button>
+    </div>
+  </section>
+  <div class="luxury-divider">
+    <span></span>
+    <div class="divider-icon"> ✦ ♥ ✦ </div>
+    <span></span>
+  </div>
+  <!-- ─── PACKAGES SECTION ─── -->
+  <section id="packages">
+    <div class="wrap">
+      <h2 class="t-section">Transparent, <em>Honest</em> Pricing</h2>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <div class="plan-name">Essential</div>
+          <div class="plan-price"><sup>₹</sup>15,000</div>
+          <div class="plan-per">per event · Up to 4 hours</div>
+          <ul class="plan-features">
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>1 Photographer
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>100 edited high-res photos
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>Private online gallery
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>7-day turnaround
+            </li>
+          </ul>
+          <button class="btn btn-gold"><span>Get Started</span></button>
+        </div>
+
+        <div class="plan featured">
+          <span class="plan-tag">Most Popular</span>
+          <div class="plan-name">Premium</div>
+          <div class="plan-price"><sup>₹</sup>35,000</div>
+          <div class="plan-per">per event · Full day (10 hrs)</div>
+          <ul class="plan-features">
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>2 Photographers + 1 Videographer
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>300 edited photos
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>Cinematic highlight reel (5 min)
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>Drone footage included
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>5-day turnaround
+            </li>
+          </ul>
+          <button class="btn btn-gold"><span>Book Premium</span></button>
+        </div>
+
+        <div class="plan">
+          <div class="plan-name">Elite</div>
+          <div class="plan-price"><sup>₹</sup>75,000</div>
+          <div class="plan-per">per project · Multi-day</div>
+          <ul class="plan-features">
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>Full crew — photo, video, drone
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>Unlimited edited deliverables
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>Full-length film (30 min+)
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>Social media cut-downs
+            </li>
+            <li class="plan-feat">
+              <div class="feat-check">✓</div>3-day express turnaround
+            </li>
+          </ul>
+          <button class="btn btn-gold"><span>Talk to Us</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-mandala">
+    <div class="divider-mandala-icon">✦</div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="nav-logo" style="color: var(--text);">Frame<span>Craft</span></a>
+          <p class="footer-brand-text">Professional photography, videography, drone coverage and content creation —
+            capturing what matters, beautifully.</p>
+          <div class="socials">
+            <a href="#" class="social-ic" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" class="social-ic" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+              </svg>
+            </a>
+            <a href="#" class="social-ic" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-ic" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Photography</a></li>
+            <li><a href="#services">Videography</a></li>
+            <li><a href="#services">Drone Coverage</a></li>
+            <li><a href="#services">Content Creation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Portfolio</h5>
+          <ul>
+            <li><a href="#">Weddings</a></li>
+            <li><a href="#">Corporate</a></li>
+            <li><a href="#">Portraits</a></li>
+            <li><a href="#">Real Estate</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#packages">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="luxury-divider">
+        <span></span>
+        <div class="divider-icon"> ◇ ✦ ◇ </div>
+        <span></span>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 FrameCraft Studio. All rights reserved.</p>
+        <p>Crafted with care · <a href="#">Hyderabad, India</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Navigation Scroll Effect ───
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    //=========================//
+    // ─── Theme Toggle ───
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+      if (document.body.classList.contains("light-theme")) {
+        themeBtn.textContent = "☀️";
+        localStorage.setItem("theme", "light");
+      } else {
+        themeBtn.textContent = "🌙";
+        localStorage.setItem("theme", "dark");
+      }
+    });
+    if (localStorage.getItem("theme") === "light") {
+      document.body.classList.add("light-theme");
+      themeBtn.textContent = "☀️";
+    }
+
+    // ─── Initialize Lucide Icons ───
+    lucide.createIcons();
+
+
+    //=======================//
+
+    const heroImages = [
+      "images/service1.png",
+      "images/service2.png",
+      "images/service3.png",
+      "images/service4.jpg",
+      "images/service5.png"
+    ];
+
+    let currentImage = 0;
+    const slider = document.getElementById("heroSlider");
+
+    setInterval(() => {
+      currentImage = (currentImage + 1) % heroImages.length;
+      slider.src = heroImages[currentImage];
+    }, 2000);
+
+    //=====================//
+
+
+
+    //==================//
+    // ─── Our Expertise Image Slider with Dynamic Background ───
+    let currentExpertise = 0;
+    const expertiseImgs = document.querySelectorAll('.expertise-img');
+    const expertiseDots = document.querySelectorAll('.expertise-dot');
+    const expertiseSection = document.getElementById('expertise');
+    let expertiseTimer;
+
+    function changeExpertiseSlide(index) {
+
+      expertiseImgs.forEach(img =>
+        img.classList.remove('active')
+      );
+
+      expertiseDots.forEach(dot =>
+        dot.classList.remove('active')
+      );
+
+      expertiseImgs[index].classList.add('active');
+      expertiseDots[index].classList.add('active');
+
+      const currentImage =
+        expertiseImgs[index].style.backgroundImage;
+
+      expertiseSection.style.setProperty(
+        '--bg-image',
+        currentImage
+      );
+
+      currentExpertise = index;
+    }
+
+    // First load
+    changeExpertiseSlide(0);
+
+    // Auto rotate
+    expertiseTimer = setInterval(
+      nextExpertiseSlide,
+      5000
+    );
+
+
+    function nextExpertiseSlide() {
+      const nextIndex = (currentExpertise + 1) % expertiseImgs.length;
+      changeExpertiseSlide(nextIndex);
+    }
+
+    // Auto rotate images every 5 seconds
+    expertiseTimer = setInterval(nextExpertiseSlide, 5000);
+
+    // Dot click functionality
+    expertiseDots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        clearInterval(expertiseTimer);
+        changeExpertiseSlide(index);
+        expertiseTimer = setInterval(nextExpertiseSlide, 5000);
+      });
+    });
+
+    // Image click to advance
+    document.getElementById('expertiseSlider').addEventListener('click', () => {
+      clearInterval(expertiseTimer);
+      nextExpertiseSlide();
+      expertiseTimer = setInterval(nextExpertiseSlide, 5000);
+    });
+
+    //==================//
+    // ─── Tab Navigation ───
+    document.querySelectorAll('.svc-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active from all tabs and panels
+        document.querySelectorAll('.svc-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.services-panel').forEach(p => p.classList.remove('active'));
+
+        // Add active to clicked tab
+        tab.classList.add('active');
+
+        // Show corresponding panel
+        const panelName = tab.getAttribute('data-tab');
+        document.querySelector(`[data-panel="${panelName}"]`).classList.add('active');
+      });
+    });
+
+    // ─── Initialize Lucide Icons ───
+    lucide.createIcons();
+
+    // ─── Mobile Menu Toggle ───
+    const ham = document.getElementById('ham');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    ham.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      ham.classList.toggle('active');
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mm-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        ham.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+
+</html>
